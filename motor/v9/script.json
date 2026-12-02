@@ -1,0 +1,58 @@
+{
+ "v1": {
+  "voice": "em_alex",
+  "speed": 1.2,
+  "lines": [
+   "Te preguntan cuál ha sido tu mayor logro. ¿Quién responde bien?",
+   "El gris dice: soy responsable. Eso no es un logro.",
+   "El naranjo elige uno solo, reciente, que sirva para el puesto.",
+   "Y cuenta qué pasaba, qué hizo él, y el resultado: bajó los atrasos a la mitad.",
+   "Y ese logro, ponlo en tu ce ve. Ordénalo con Ai Tálent.",
+   "Y cierra: eso lo puedo hacer aquí. Misma pregunta, distinto final.",
+   "Si ya lo sabías, comenta logro. Si no, comenta ce ve.",
+   "Y ahora, sigue este perfil y sigue potenciando tu carrera con Ai Tálent. Búscanos como Ai Tálent."
+  ]
+ },
+ "v2": {
+  "voice": "ef_dora",
+  "speed": 1.2,
+  "lines": [
+   "Buscas pega hace un mes. Pero nadie te llama.",
+   "Entonces le cuentas a tu gente que buscas pega. Pero les dices: lo que salga.",
+   "Entonces dices el puesto exacto: asistente contable. Pero nadie tiene tu ce ve para mandarlo.",
+   "Entonces lo revisas con Ai Tálent, y se los mandas en pe de efe.",
+   "¡Listo! Ahora saben qué buscas, y pueden reenviar tu ce ve.",
+   "Si ya lo sabías, comenta red. Si no, comenta ce ve.",
+   "Y ahora, sigue este perfil y sigue potenciando tu carrera con Ai Tálent. Búscanos como Ai Tálent."
+  ]
+ },
+ "v1b": {
+  "voice": "em_alex",
+  "speed": 1.2,
+  "lines": [
+   "Te preguntan cuál ha sido tu mayor logro. ¿Quién responde bien?",
+   "El gris dice: soy responsable. Eso no es un logro.",
+   "El naranjo elige uno solo, reciente, que sirva para el puesto.",
+   "Sigue este perfil, que ahora viene lo bueno.",
+   "Y cuenta qué pasaba, qué hizo él, y el resultado: bajó los atrasos a la mitad.",
+   "Y ese logro, ponlo en tu ce ve. Ordénalo con Ai Tálent.",
+   "Y cierra: eso lo puedo hacer aquí. Misma pregunta, distinto final.",
+   "Si ya lo sabías, comenta logro. Si no, comenta ce ve.",
+   "Búscanos como Ai Tálent."
+  ]
+ },
+ "v2c": {
+  "voice": "ef_dora",
+  "speed": 1.2,
+  "lines": [
+   "Buscas pega hace un mes. Pero nadie te llama.",
+   "Entonces le cuentas a tu gente que buscas pega. Pero les dices: lo que salga.",
+   "Entonces dices el puesto exacto: asistente contable. Pero nadie tiene tu ce ve para mandarlo.",
+   "Sigue este perfil, que ahora viene la solución.",
+   "Entonces lo revisas con Ai Tálent, y se los mandas en pe de efe.",
+   "¡Listo! Ahora saben qué buscas, y pueden reenviar tu ce ve.",
+   "Si ya lo sabías, comenta red. Si no, comenta ce ve.",
+   "Búscanos como Ai Tálent."
+  ]
+ }
+}
