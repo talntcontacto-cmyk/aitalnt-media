@@ -54,5 +54,23 @@
    "Si ya lo sabías, comenta red. Si no, comenta ce ve.",
    "Búscanos como Ai Tálent."
   ]
+ },
+ "v3": {
+  "voice": "em_alex",
+  "speed": 1.28,
+  "lines": [
+   "Quieres cambiarte de pega. Pero tu jefe no puede enterarse.",
+   "Entonces activas en Línkedin que buscas pega. Pero el marco verde lo ve todo el mundo.",
+   "Entonces lo dejas visible solo para reclutadores. Pero las entrevistas son en horario de oficina.",
+   "Ojo, sigue este perfil, que falta lo mejor.",
+   "Entonces pides libre el día de la entrevista. Pero tu ce ve es de hace tres años.",
+   "Entonces lo actualizas con lo que logras hoy, y lo revisas con Ai Tálent.",
+   "¡Listo! Buscas pega sin hacer ruido en tu oficina.",
+   "Si ya lo sabías, comenta verde. Si no, comenta ce ve.",
+   "Búscanos como Ai Tálent."
+  ],
+  "speeds": {
+   "3": 1.15
+  }
  }
 }

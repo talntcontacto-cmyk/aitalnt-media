@@ -8,7 +8,7 @@ window.makeCamWorld = function (cfg) {
   const f = function (t, S) {
     if (!S.ws) { S.ws = { words: S.words.map(w => w.line === cfg.breakLine ? null : ({ ...w, s: w.s >= TB ? w.s - DB : w.s, e: w.e >= TB ? w.e - DB : w.e, e2: w.e2 >= TB ? w.e2 - DB : w.e2 })).filter(Boolean) }; S.bw = S.words.filter(w => w.line === cfg.breakLine); }
     const w = wt(t); const [s, i] = shotAt(w); let [t0, cx, cy, z, r, bg, dr, fn] = s; const k = w - t0;
-    z *= 1 + dr * k * .25; if (fn) ({ cx, cy, z, r } = fn(w, k, { cx, cy, z, r }));
+    z *= 1 + dr * k * .25; for (const p of (cfg.punch || [])) { const q = w - p; if (q >= 0 && q < .45) { z *= 1 + .16 * Math.exp(-q * 7); cx += Math.sin(q * 70) * 14 * (1 - q / .45); } } if (fn) ({ cx, cy, z, r } = fn(w, k, { cx, cy, z, r }));
     const B = bg || cfg.defBg; E.rawBackground(t, B[0], B[1], B[2], B[3]);
     window.CAMBG = true; window.UIQ = [];
     X.save(); X.translate(540, 960); X.rotate(r); X.scale(z, z); X.translate(-cx, -cy);

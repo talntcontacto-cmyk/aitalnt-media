@@ -27,6 +27,7 @@ for vid in sys.argv[1:]:
     st=ST.get(vid,{})
     if vid=='v1c': mus=music2.dembow(total)
     elif vid=='v2c': mus=music2.lofi(total)
+    elif vid=='v3c': mus=music2.funk(total)
     else: mus=music(total,st['bpm'],st['key'],st['prog'],int(vid[1])%3);mus=np.pad(mus,(0,N-len(mus)))[:N]
     envv=lp_fast(np.abs(voice),.0015);envv=envv/(envv.max()+1e-9);duck=lp_fast(np.where(envv>.04,1.,0.),.0006)
     mg=.26*(1-duck)+.11*duck;fo=np.minimum(1,(N-np.arange(N))/(.6*SR))

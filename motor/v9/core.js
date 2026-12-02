@@ -41,6 +41,7 @@ function animal(kind, x, y, s, col, o = {}) {
   X.save(); X.globalAlpha = .18; X.fillStyle = '#000'; X.beginPath(); X.ellipse(0, 0, 95, 16, 0, 0, 7); X.fill(); X.restore();
   // piernas
   X.fillStyle = P.d; for (const sx of [-42, 42]) { rr(sx - 26, -60, 52, 62, 22); X.fill(); X.stroke(); }
+  if (kind === 'fox') { X.save(); X.translate(70, -90); X.rotate(-.6 + Math.sin(t * 4) * .15); X.fillStyle = P.b; X.beginPath(); X.ellipse(60, -40, 55, 120, .5, 0, 7); X.fill(); X.stroke(); X.fillStyle = '#fff'; X.beginPath(); X.ellipse(100, -130, 28, 38, .5, 0, 7); X.fill(); X.restore(); }
   // cuerpo
   X.fillStyle = P.b; X.beginPath(); X.ellipse(0, -130, 95, 100, 0, 0, 7); X.fill(); X.stroke();
   X.fillStyle = P.l; X.beginPath(); X.ellipse(0, -115, 58, 66, 0, 0, 7); X.fill();
@@ -52,6 +53,7 @@ function animal(kind, x, y, s, col, o = {}) {
   X.save(); X.translate(0, -290); X.rotate((o.headTilt || 0));
   X.fillStyle = P.b;
   if (kind === 'rabbit') { for (const sd of [-1, 1]) { X.save(); X.translate(sd * 38, -70); X.rotate(sd * (.18 + Math.sin(t * 6 + sd) * .06) + (o.droop ? sd * .9 : 0)); rr(-24, -150, 48, 160, 24); X.fill(); X.stroke(); X.fillStyle = '#FFB3C1'; rr(-11, -130, 22, 120, 11); X.fill(); X.fillStyle = P.b; X.restore(); } }
+  if (kind === 'fox') { for (const sd of [-1, 1]) { X.save(); X.translate(sd * 62, -60); X.rotate(sd * (.25 + Math.sin(t * 5 + sd) * .05)); X.beginPath(); X.moveTo(-40, 10); X.lineTo(0, -120); X.lineTo(40, 10); X.closePath(); X.fill(); X.stroke(); X.fillStyle = '#2a1d1d'; X.beginPath(); X.moveTo(-18, -2); X.lineTo(0, -80); X.lineTo(18, -2); X.closePath(); X.fill(); X.fillStyle = P.b; X.restore(); } }
   if (kind === 'bear') { for (const sd of [-1, 1]) { X.beginPath(); X.arc(sd * 72, -72, 36, 0, 7); X.fill(); X.stroke(); X.fillStyle = P.l; X.beginPath(); X.arc(sd * 72, -72, 18, 0, 7); X.fill(); X.fillStyle = P.b; } }
   X.beginPath(); X.ellipse(0, 0, 105, 95, 0, 0, 7); X.fill(); X.stroke();
   // hocico

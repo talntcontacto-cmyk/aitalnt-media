@@ -7,7 +7,7 @@ const logo = 'data:image/png;base64,' + fs.readFileSync('logo/logo.png').toStrin
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 await p.goto('file://' + process.cwd() + '/engine.html');
 await p.evaluate(async ({ logo }) => { window.LOGO_URL = logo; }, { logo });
-await p.addScriptTag({ path: 'core.js' }); await p.addScriptTag({ path: 'worlds.js' }); await p.addScriptTag({ path: 'worlds_b.js' }); await p.addScriptTag({ path: 'worlds_c.js' }); await p.addScriptTag({ path: 'worlds_d.js' });
+await p.addScriptTag({ path: 'core.js' }); await p.addScriptTag({ path: 'worlds.js' }); await p.addScriptTag({ path: 'worlds_b.js' }); await p.addScriptTag({ path: 'worlds_c.js' }); await p.addScriptTag({ path: 'worlds_d.js' }); await p.addScriptTag({ path: 'worlds_e.js' });
 await p.evaluate(async () => { await document.fonts.load('400 50px Anton'); await document.fonts.load('900 50px Inter'); await document.fonts.load('400 50px Inter'); await new Promise(r => { if (ENGINE.LOGO.complete) r(); else ENGINE.LOGO.onload = r; }); });
 await p.evaluate(({ T, WH, REPL, vid }) => { window.S = { words: ENGINE.buildWords(T.lines, T.tm, WH, REPL) }; window.draw = t => { WORLDS[vid](t, window.S); }; window.SFXL = WORLDS[vid].sfx; }, { T, WH, REPL, vid });
 fs.writeFileSync(`out/${vid}/sfx.json`, JSON.stringify(await p.evaluate(() => window.SFXL)));

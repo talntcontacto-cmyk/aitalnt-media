@@ -51,3 +51,28 @@ def lofi(total, bpm=84, key=57):
         place(ba,np.sin(2*np.pi*mtof(key+c[0]-24)*np.arange(int(3*beat*SR))/SR)*env_exp(int(3*beat*SR),.8),t0,.5)
     crack=np.zeros(N); idx=rng.integers(0,N,int(total*40)); crack[idx]=rng.standard_normal(len(idx))*.5; crack=lp_fast(crack,.5)+lp_fast(rng.standard_normal(N),.02)*.05
     m=lp_fast(dr*.7+ky+ba,.35)+crack*.6; m=m[:int(total*SR)]; return m/(np.abs(m).max()+1e-9)
+def funk(total, bpm=106, key=55):
+    beat=60/bpm; s16=beat/4; N=int(total*SR)+SR; dr=np.zeros(N); ba=dr.copy(); cl=dr.copy(); br=dr.copy()
+    K=kick(); sn=(hp_fast(rng.standard_normal(int(.18*SR)),.2)*env_exp(int(.18*SR),.045)*.7)
+    hh=lambda g: hp_fast(rng.standard_normal(int(.03*SR)),.7)*env_exp(int(.03*SR),.008)*g
+    prog=[0,0,5,7]
+    for b in range(int(total/beat)+2):
+        t=b*beat
+        if b%2==0: place(dr,K,t,.9)
+        if b%4==2: place(dr,K,t+3*s16,.6)
+        if b%2==1: place(dr,sn,t,.9)
+        for q in range(4): place(dr,hh(.25 if q%2 else .12),t+q*s16,1)
+    pat=[1,0,0,1, 0,0,1,0, 1,0,1,0, 0,1,0,1]; octv=[0,0,0,12, 0,0,12,0, 0,0,10,0, 0,12,0,7]
+    for bar in range(int(total/(4*beat))+2):
+        t0=bar*4*beat; r=key+prog[bar%4]
+        for i,p in enumerate(pat):
+            if p:
+                f=mtof(r-24+octv[i]); n=int(s16*1.6*SR); x=np.tanh(4*np.sin(2*np.pi*f*np.arange(n)/SR))*env_exp(n,.06)
+                place(ba,x,t0+i*s16,.5)
+        for i in (2,6,10,14):
+            for iv in (4,7,10):
+                n=int(.07*SR); x=np.sign(np.sin(2*np.pi*mtof(r+iv)*np.arange(n)/SR))*env_exp(n,.02); place(cl,x,t0+i*s16,.05)
+        if bar%2==0:
+            for iv in (0,4,7,12):
+                place(br,tone(mtof(r+12+iv),.22,'saw',.08,6),t0,.06)
+    m=dr*.6+lp_fast(ba,.3)+hp_fast(cl,.1)+lp_fast(br,.4); m=m[:int(total*SR)]; return m/(np.abs(m).max()+1e-9)
