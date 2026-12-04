@@ -31,3 +31,4 @@ Canvas 1080x1920 renderizado con Playwright a ffmpeg. Lo aprobó KD el 2 dic: ca
 - `music2.py`: `synthwave` (100 bpm, Mi menor) y `bossa` (124 bpm, guitarra de nailon). `mix2.py`: efectos `launch`, `boom`, `sputter`, `engine`, `screech`, `honk`, `scan`.
 - `tv.py voz velocidad "frase" ...` prueba frases sueltas con Kokoro + whisper (para detectar sílabas cortadas). `sheet.sh vid "t1,t2" salida.jpg` arma la hoja de contacto de stills.
 - Ojo con los subtítulos (fijos en y=1040 de pantalla): calcula con `y_pantalla = 960 + (y_mundo - cy) * z` que ninguna etiqueta del mundo caiga en la banda 988-1092 en cada plano.
+- v11b (4 dic, tarde): KD pidió portadas más variadas. `core.js` suma paletas de personaje `cream`, `choco`, `green`, `blue`, `pink`, `yellow` y `purple` (además de gray y orange). `makeCamWorld` acepta `cfg.col` para el color del protagonista que asoma en el quiebre. El B del 4 dic se re-renderizó con portada roja con rayos, perro crema y auto turquesa.

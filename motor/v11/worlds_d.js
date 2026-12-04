@@ -46,7 +46,7 @@ window.makeCamWorld = function (cfg) {
     X.restore();
     burst(540, cfg.cardY || 560, clamp((kb - .4) / .6), cfg.accent, 12, 330);
     const up = eoBack(clamp(kb / .3)) * (1 - ease(out));
-    if (up > 0) animal(cfg.kind, 930 + 40 * (1 - up), 2080 - 330 * up, .95, 'orange', { t: kb + TB, open: true, armUp: 1, bothArms: true, look: -1, tilt: -.32, scarf: cfg.scarf });
+    if (up > 0) animal(cfg.kind, 930 + 40 * (1 - up), 2080 - 330 * up, .95, cfg.col || 'orange', { t: kb + TB, open: true, armUp: 1, bothArms: true, look: -1, tilt: -.32, scarf: cfg.scarf });
   }
   f.sfx = NF ? WORLDS[cfg.base].sfx.concat(cfg.SH.slice(1).map(x => [x[0], 'whoosh'])).concat([[TB, 'stamp'], [TB + .18, 'whoosh'], [TB + .45, 'ding']]) : WORLDS[cfg.base].sfx.map(([s, n]) => [s >= TB ? s + DB : s, n]).filter(([s, n]) => !(s > cfg.endReal - .3 && n === 'ding'))
     .concat(cfg.SH.slice(1).map(x => [x[0] >= TB ? x[0] + DB : x[0], 'whoosh'])).concat([[TB, 'stamp'], [TB + .25, 'whoosh'], [TB + .6, 'ding'], [TB + 1.0, 'levelup'], [cfg.endReal, 'ding']]);

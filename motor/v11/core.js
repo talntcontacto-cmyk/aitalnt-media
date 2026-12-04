@@ -31,6 +31,14 @@ function background(t, c1, c2, pat, pc) {
 const PAL = {
   gray: { b: '#A3A9B1', d: '#6E757E', l: '#D5D9DE' },
   orange: { b: '#FF8A1F', d: '#D9650A', l: '#FFD3A6' },
+  // v11b (4 dic, KD: variar colores y personajes en las portadas)
+  cream: { b: '#F4E3C3', d: '#B07A45', l: '#FFFFFF' },
+  choco: { b: '#9C6B3F', d: '#6B4423', l: '#E8C9A0' },
+  green: { b: '#3DDC84', d: '#1E9E5A', l: '#C9F7DD' },
+  blue: { b: '#4CC9F0', d: '#2A8FC0', l: '#D6F4FD' },
+  pink: { b: '#FF6FAE', d: '#D6337A', l: '#FFD1E6' },
+  yellow: { b: '#FFD23F', d: '#D9A400', l: '#FFF2B8' },
+  purple: { b: '#9B6BFF', d: '#6A3BF0', l: '#E3D8FF' },
 };
 function animal(kind, x, y, s, col, o = {}) {
   // (x,y) = pies. s = escala (1 = ~360px de alto)

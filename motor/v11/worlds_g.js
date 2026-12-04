@@ -179,9 +179,9 @@ const RD = 1760;
 function road(t, sp) { X.save(); X.fillStyle = '#2F3542'; X.fillRect(-400, RD - 40, 1880, 700); X.fillStyle = '#fff'; const o = (t * sp) % 220; for (let x = -400; x < 1500; x += 220) rr(x - o, RD + 60, 120, 18, 9), X.fill(); X.fillStyle = '#7BC67E'; X.fillRect(-400, RD - 70, 1880, 32); X.restore(); }
 function car(x, t, o = {}) {
   X.save(); X.translate(x, RD + 20 - (o.bump || 0)); X.rotate(o.tilt || 0); X.lineWidth = 8; X.strokeStyle = '#111';
-  animal('dog', 10, -150, .62, 'orange', { t, look: 1, open: o.open, sad: o.sad, armUp: o.arm || 0, bothArms: !!o.arm });
-  X.beginPath(); X.moveTo(-200, -60); X.lineTo(-190, -190); X.lineTo(150, -190); X.lineTo(230, -100); X.lineTo(230, -60); X.closePath(); X.fillStyle = '#FF7A00'; X.fill(); X.stroke();
-  rr(-215, -110, 460, 70, 24); X.fillStyle = '#FF7A00'; X.fill(); X.stroke();
+  animal('dog', 10, -150, .62, 'cream', { t, look: 1, open: o.open, sad: o.sad, armUp: o.arm || 0, bothArms: !!o.arm });
+  X.beginPath(); X.moveTo(-200, -60); X.lineTo(-190, -190); X.lineTo(150, -190); X.lineTo(230, -100); X.lineTo(230, -60); X.closePath(); X.fillStyle = '#12B5A6'; X.fill(); X.stroke();
+  rr(-215, -110, 460, 70, 24); X.fillStyle = '#12B5A6'; X.fill(); X.stroke();
   X.beginPath(); X.arc(215, -85, 16, 0, 7); X.fillStyle = C.hl; X.fill(); X.stroke();
   for (const wx of [-120, 140]) { X.save(); X.translate(wx, -40); X.rotate(o.spin || 0); X.beginPath(); X.arc(0, 0, 46, 0, 7); X.fillStyle = '#222'; X.fill(); X.stroke(); X.fillStyle = '#bbb'; X.beginPath(); X.arc(0, 0, 18, 0, 7); X.fill(); X.fillRect(-4, -40, 8, 30); X.restore(); }
   X.restore();
@@ -245,7 +245,7 @@ WORLDS.v6 = function (t, S) {
     cvCard(t, { sc: .8, row: 0, page2: 0, top: 0, checks: 0, stamp: 0, miss: prog(t, 1.66, .3) });
     pill(540, 330, 'EL AVISO PIDE:', 50, '#111', C.hl, 1, -.03);
     otext('LICENCIA CLASE B', 540, 470, 118, '#fff', '#111', 16);
-    otext('¿Y TU CV?', 540, 610, 110, '#FF6FAE', '#111', 16);
+    otext('¿Y TU CV?', 540, 610, 110, C.hl, '#111', 16);
     // el aviso volando hacia la caseta
     const k = clamp(t / .5); X.save(); X.translate(lerp(1250, 860, ease(k)), lerp(800, 1180, ease(k))); X.rotate(lerp(.8, -.05, k)); rr(-150, -100, 300, 200, 18); X.fillStyle = '#FFF3C4'; X.fill(); X.lineWidth = 7; X.strokeStyle = '#111'; X.stroke(); otext('AVISO', 0, -55, 42, '#111'); otext('LICENCIA', 0, 5, 36, C.red); otext('CLASE B', 0, 55, 36, C.red); X.restore();
     meter(.1, 'TU CV vs. EL AVISO: NO CALZA', C.red);
@@ -284,17 +284,17 @@ WORLDS.v6 = function (t, S) {
   if (t > LIS && t < CMT6) { burst(540, 600, prog(t, LIS + .1, .8), C.hl, 16, 460); pill(540, 900, '¡LISTO! PASA', 76, C.grn, '#111', prog(t, LIS + .2, .3), -.04); }
   subtitles(t, S.words, 1040, [[0, H1], [CMT6 - .05, 99]]);
   commentButtons(t, CMT6, '¿YA LO SABÍAS?', 'LICENCIA', 'CV', '#00A57E', C.blue);
-  endPanel(t, END6, '#0F2E2A', C.hl);
+  endPanel(t, END6, '#3A0010', C.hl);
 };
 WORLDS.v6.sfx = [[0, 'engine'], [0.62, 'screech'], [0.72, 'stamp'], [0.75, 'honk'], [1.66, 'stamp'], [2.2, 'tick'], [H1, 'whoosh'], [3.5, 'pop'], [P1, 'stamp'], [P1 + .2, 'sad'], [E2, 'whoosh'], [8.3, 'levelup'], [P2, 'stamp'], [P2 + .2, 'whoosh'], [E3, 'whoosh'], [E3 + .5, 'levelup'],
   [P3, 'stamp'], [P3 - .2, 'pop'], [E4, 'whoosh'], [E4 + .2, 'scan'], [E4 + .6, 'pop'], [E4 + .8, 'pop'], [E4 + 1.0, 'pop'], [E4 + 1.2, 'pop'], [LIS, 'ding'], [LIS + .1, 'stamp'], [LIS + .3, 'engine'], [LIS + .35, 'levelup'], [CMT6, 'whoosh'], [CMT6 + .3, 'pop'], [CMT6 + 1.0, 'pop'], [END6, 'ding']];
 WORLDS.v6c = makeCamWorld({
-  base: 'v6', TB: TB6, DB: 1.4, freeze: false, kind: 'dog', accent: C.hl, endReal: END6,
-  defBg: ['#00B894', '#0F2E2A', 'grid', '#ffffff'], punch: [P1, P2, P3], bgPunch: [0],
+  base: 'v6', TB: TB6, DB: 1.4, freeze: false, kind: 'dog', col: 'cream', accent: C.hl, endReal: END6,
+  defBg: ['#FF3D57', '#7A0019', 'rays', '#ffffff'], punch: [P1, P2, P3], bgPunch: [0],
   SH: [
     [0, 540, 960, 1, 0, null, 0],
     [H1, 540, 820, 1.05, .02, ['#FFF3E6', '#FFD3A6', 'dots', '#FF7A00'], .05],
-    [P1, 560, 1200, 1.15, -.05, ['#FF5A5F', '#5A1414', 'stripes', '#ffffff'], .06],
+    [P1, 560, 1200, 1.15, -.05, ['#2B2D42', '#0D0D1A', 'stripes', '#FF3D57'], .06],
     [E2, 540, 820, 1.05, .03, ['#C6F432', '#4E7A00', 'rays', '#0F2E2A'], .05],
     [P2, 540, 840, 1.0, -.04, ['#5E6B73', '#22292E', 'grid', '#ffffff'], .07],
     [E3, 540, 780, 1.03, .02, ['#4CC9F0', '#14213D', 'dots', '#ffffff'], .05],
