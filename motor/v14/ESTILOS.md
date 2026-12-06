@@ -1,3 +1,6 @@
+# ACTUALIZACIÓN 5 DIC, NOCHE: KD RECHAZÓ TODAS LAS CAPAS DE ESTILO
+KD vio 4 pruebas (imprenta, variedades, stickers y pixel) y las rechazó todas. No usar look.js, hanazi.js, style_sticker.js ni style_pixel.js. Lo que KD pidió: "historias más locas" y "look más pro". Ver el prompt de la tarea (CAMBIO DEL 5 DIC, NOCHE). Lo de abajo queda solo como registro; las "Técnicas que van en TODOS los estilos" siguen siendo válidas como guía de look pro.
+
 # Catálogo de estilos visuales AITalnt (desde el 6 dic 2026)
 
 KD (5 dic): "usa las skills para que los videos sean diferentes y más creativos; analiza cuáles son las mejores, implementa videos nuevos y vamos probando dentro de la semana". Fuentes revisadas (solo inspiración; código propio): lemo-opuscar (código MIT, prompts STYLE.md CC BY-NC → NO copiar prompts), mg-styles-15 (MIT), ClaudeAnimationBase (MIT; no usar a Clawd), opus-video-prompts (sin licencia → solo ideas), awesome-opus5-5-videos y awesome-claude-5-5-videos (colecciones; solo ideas).
