@@ -9,13 +9,13 @@ Cada video usa UN estilo del catálogo (encima del mundo/mecánica propia del vi
 | S0 | Base AITalnt (motor v12) | probado | Anton, tarjetas blancas, fondos con patrón, destello blanco en los cortes |
 | S1 | Variedades (hanazi.js, `HZ=1`) | implementado, en prueba (KD vio la prueba el 5 dic) | Subtítulos Fredoka multicapa con rebote; stickers de emoción en cada golpe: explosión, ???, sudor, destellos, sello |
 | S2 | Stickers recortados (style_sticker.js, `STK=1`) | RECHAZADO por KD el 5 dic (vio la prueba): NO usar | — |
-| S3 | Videojuego pixel | por implementar | Render a 270x480 y escalado ×4 sin suavizado (imageSmoothingEnabled=false); paleta limitada de 16 colores; barra de vida/XP como medidor; "+1 NIVEL", "GAME OVER" para el gris; subtítulos en caja de diálogo con texto que se escribe letra a letra; efectos 8-bit (cuadrada) |
+| S3 | Videojuego pixel (style_pixel.js, `PIX=1`) | RECHAZADO por KD el 5 dic (vio la prueba): NO usar | — |
 | S4 | Recortes de papel / pop-up | por implementar | Capas de papel con borde irregular y sombra suave que se levantan (escala Y 0→1 desde la base, como libro pop-up); textura de papel; personajes con contorno de tijera; transición = página que se da vuelta |
 | S5 | Concurso de TV | por implementar | Escenario con luces que giran, marcador grande, "¡CORRECTO!"/"¡INCORRECTO!" con chicharra, el gris y el de color como concursantes en atriles; confeti; subtítulos en franja inferior tipo zócalo |
 | S6 | Pizarra / dibujo a mano | por implementar | Fondo blanco o pizarra, trazos que se dibujan (lineDash animado), mano que dibuja, línea que "hierve" (cambia cada 2 cuadros), color solo en lo importante |
 | — | Imprenta / tinta corrida (look.js) | RECHAZADO por KD el 5 dic | no usar |
 
-Rechazados por KD (no usar nunca, aunque el prompt de la tarea los mencione como opción): imprenta/tinta corrida (look.js) y stickers recortados (S2, style_sticker.js). Estilos disponibles para estrenar: S3 videojuego pixel, S4 recortes de papel/pop-up, S5 concurso de TV, S6 pizarra.
+Rechazados por KD (no usar nunca, aunque el prompt de la tarea los mencione como opción): imprenta/tinta corrida (look.js), stickers recortados (S2, style_sticker.js) y videojuego pixel (S3, style_pixel.js). Estilos disponibles para estrenar: S4 recortes de papel/pop-up, S5 concurso de TV, S6 pizarra. KD rechazó 3 de 4 pruebas el 5 dic: antes de publicar un estilo nuevo, muéstraselo en la entrega como prueba (MP4 aparte, sin programarlo) y publica ese día con el estilo base o con Variedades.
 
 Técnicas que van en TODOS los estilos (sacadas de los repos, para la retención):
 1. Gancho al ritmo: la primera palabra del título o de la voz cae en el cuadro 0 sobre un tiempo fuerte de la música; el primer corte cae en un tiempo fuerte.
