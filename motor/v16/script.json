@@ -1,0 +1,211 @@
+{
+ "v1": {
+  "voice": "em_alex",
+  "speed": 1.2,
+  "lines": [
+   "Te preguntan cuál ha sido tu mayor logro. ¿Quién responde bien?",
+   "El gris dice: soy responsable. Eso no es un logro.",
+   "El naranjo elige uno solo, reciente, que sirva para el puesto.",
+   "Y cuenta qué pasaba, qué hizo él, y el resultado: bajó los atrasos a la mitad.",
+   "Y ese logro, ponlo en tu ce ve. Ordénalo con Ai Tálent.",
+   "Y cierra: eso lo puedo hacer aquí. Misma pregunta, distinto final.",
+   "Si ya lo sabías, comenta logro. Si no, comenta ce ve.",
+   "Y ahora, sigue este perfil y sigue potenciando tu carrera con Ai Tálent. Búscanos como Ai Tálent."
+  ]
+ },
+ "v2": {
+  "voice": "ef_dora",
+  "speed": 1.2,
+  "lines": [
+   "Buscas pega hace un mes. Pero nadie te llama.",
+   "Entonces le cuentas a tu gente que buscas pega. Pero les dices: lo que salga.",
+   "Entonces dices el puesto exacto: asistente contable. Pero nadie tiene tu ce ve para mandarlo.",
+   "Entonces lo revisas con Ai Tálent, y se los mandas en pe de efe.",
+   "¡Listo! Ahora saben qué buscas, y pueden reenviar tu ce ve.",
+   "Si ya lo sabías, comenta red. Si no, comenta ce ve.",
+   "Y ahora, sigue este perfil y sigue potenciando tu carrera con Ai Tálent. Búscanos como Ai Tálent."
+  ]
+ },
+ "v1b": {
+  "voice": "em_alex",
+  "speed": 1.2,
+  "lines": [
+   "Te preguntan cuál ha sido tu mayor logro. ¿Quién responde bien?",
+   "El gris dice: soy responsable. Eso no es un logro.",
+   "El naranjo elige uno solo, reciente, que sirva para el puesto.",
+   "Sigue este perfil, que ahora viene lo bueno.",
+   "Y cuenta qué pasaba, qué hizo él, y el resultado: bajó los atrasos a la mitad.",
+   "Y ese logro, ponlo en tu ce ve. Ordénalo con Ai Tálent.",
+   "Y cierra: eso lo puedo hacer aquí. Misma pregunta, distinto final.",
+   "Si ya lo sabías, comenta logro. Si no, comenta ce ve.",
+   "Búscanos como Ai Tálent."
+  ]
+ },
+ "v2c": {
+  "voice": "ef_dora",
+  "speed": 1.2,
+  "lines": [
+   "Buscas pega hace un mes. Pero nadie te llama.",
+   "Entonces le cuentas a tu gente que buscas pega. Pero les dices: lo que salga.",
+   "Entonces dices el puesto exacto: asistente contable. Pero nadie tiene tu ce ve para mandarlo.",
+   "Sigue este perfil, que ahora viene la solución.",
+   "Entonces lo revisas con Ai Tálent, y se los mandas en pe de efe.",
+   "¡Listo! Ahora saben qué buscas, y pueden reenviar tu ce ve.",
+   "Si ya lo sabías, comenta red. Si no, comenta ce ve.",
+   "Búscanos como Ai Tálent."
+  ]
+ },
+ "v3": {
+  "voice": "em_alex",
+  "speed": 1.28,
+  "lines": [
+   "Quieres cambiarte de pega. Pero tu jefe no puede enterarse.",
+   "Entonces activas en Línkedin que buscas pega. Pero el marco verde lo ve todo el mundo.",
+   "Entonces lo dejas visible solo para reclutadores. Pero las entrevistas son en horario de oficina.",
+   "Ojo, sigue este perfil, que falta lo mejor.",
+   "Entonces pides libre el día de la entrevista. Pero tu ce ve es de hace tres años.",
+   "Entonces lo actualizas con lo que logras hoy, y lo revisas con Ai Tálent.",
+   "¡Listo! Buscas pega sin hacer ruido en tu oficina.",
+   "Si ya lo sabías, comenta verde. Si no, comenta ce ve.",
+   "Búscanos como Ai Tálent."
+  ],
+  "speeds": {
+   "3": 1.15
+  }
+ },
+ "v4": {
+  "voice": "ef_dora",
+  "speed": 1.33,
+  "lines": [
+   "¿Cuánto tiempo piensas quedarte? ¿Quién de los dos responde bien?",
+   "El gris dice: un año, mientras encuentro algo mejor. Y su tren no sale.",
+   "Pero si dice: toda la vida, tampoco le creen.",
+   "¿Y entonces qué respondes?",
+   "Ojo, sigue este perfil, que ahora viene la respuesta.",
+   "El naranjo dice: quiero quedarme varios años y crecer aquí.",
+   "Explica por qué: este puesto le enseña justo lo que busca.",
+   "Suma una meta para su primer año, sacada del aviso.",
+   "Antes de postular, ordena tu ce ve con Ai Tálent.",
+   "Misma pregunta, distinto final.",
+   "Si ya lo sabías, comenta meta. Si no, comenta años.",
+   "Búscanos como Ai Tálent."
+  ],
+  "speeds": {
+   "1": 1.25,
+   "4": 1.15,
+   "7": 1.2,
+   "9": 1.2,
+   "11": 1.15
+  }
+ },
+ "v5c": {
+  "voice": "ef_dora",
+  "speed": 1.32,
+  "lines": [
+   "¿Tienes otras entrevistas en curso? ¿Quién de los dos responde bien?",
+   "El gris miente: no, ninguna. Y su cohete no despega.",
+   "Pero si nombra empresas y sueldos, le explota.",
+   "¿Y entonces qué respondes?",
+   "El naranjo dice la verdad: sí, estoy en otros procesos.",
+   "Pero no da nombres de empresas, por respeto.",
+   "Ojo, sigue este perfil.",
+   "Y remata con por qué este puesto es el que más le interesa.",
+   "Y para llegar a más entrevistas, ordena tu ce ve con Ai Tálent.",
+   "Misma pregunta, distinto final.",
+   "Si ya lo sabías, comenta verdad. Si no, comenta procesos.",
+   "Búscanos como Ai Tálent."
+  ],
+  "speeds": {
+   "6": 1.15,
+   "9": 1.2,
+   "11": 1.15,
+   "5": 1.25
+  }
+ },
+ "v6c": {
+  "voice": "em_alex",
+  "speed": 1.25,
+  "lines": [
+   "Te piden licencia clase be. Pero tu ce ve no dice nada.",
+   "Entonces, si la tienes, la agregas. Pero escribes solo: licencia.",
+   "Entonces pones la clase, igual que el aviso: licencia clase be.",
+   "Pero quedó perdida al final de la segunda página.",
+   "Entonces la subes a tu perfil, arriba.",
+   "Ojo, sigue este perfil.",
+   "Pero, ¿y el resto del ce ve? Entonces lo revisas con Ai Tálent.",
+   "Y listo: tu ce ve dice lo que el aviso pide.",
+   "Si ya lo sabías, comenta licencia. Si no, comenta ce ve.",
+   "Búscanos como Ai Tálent."
+  ],
+  "speeds": {
+   "5": 1.1,
+   "9": 1.1
+  }
+ },
+ "v7c": {
+  "voice": "ef_dora",
+  "speed": 1.33,
+  "lines": [
+   "Te mandan una prueba para la casa. Pero tienes solo dos días.",
+   "Entonces confirmas el plazo por correo. Pero el enunciado no se entiende.",
+   "Entonces mandas tus dudas, todas en un solo correo. Pero quieres hacerla perfecta.",
+   "Entonces haces primero una versión simple, y después la mejoras.",
+   "Ojo, sigue este perfil.",
+   "Pero mandas solo el archivo. Entonces sumas cinco líneas: qué hiciste y por qué.",
+   "Pero dejaste de postular. Entonces ordenas tu ce ve con Ai Tálent y sigues.",
+   "¡Listo! A tiempo, y sin parar tu búsqueda.",
+   "Si ya lo sabías, comenta plazo. Si no, comenta prueba.",
+   "Búscanos como Ai Tálent."
+  ],
+  "speeds": {
+   "4": 1.15,
+   "9": 1.15,
+   "8": 1.2
+  }
+ },
+ "v8c": {
+  "voice": "em_alex",
+  "speed": 1.33,
+  "lines": [
+   "¿Qué opinas de tu jefe anterior? ¿Quién de los dos responde bien?",
+   "El gris dice: era pésimo. Y su bola se va a la canaleta.",
+   "Porque si hablas mal de él, piensan que harás lo mismo con ellos.",
+   "Y el azul parte con algo bueno y verdadero: aprendí a ordenar mis tiempos.",
+   "Y si hubo roces, una frase neutra: teníamos estilos distintos.",
+   "Ojo, sigue este perfil.",
+   "Y cierra con lo que busca ahora: más autonomía, como en este puesto.",
+   "Y antes de la entrevista, revisa tu ce ve con Ai Tálent.",
+   "Mismo jefe, distinto final.",
+   "Si ya lo sabías, comenta neutro. Si no, comenta jefe.",
+   "Búscanos como Ai Tálent."
+  ],
+  "speeds": {
+   "5": 1.15,
+   "10": 1.15,
+   "9": 1.2
+  }
+ },
+ "v9c": {
+  "voice": "ef_dora",
+  "speed": 1.3,
+  "lines": [
+   "¿Cómo manejas las críticas? ¿Quién de los dos responde bien?",
+   "Al gris le lanzan una crítica, y él se la devuelve en la cara.",
+   "Porque si te defiendes de todo, suenas difícil de dirigir.",
+   "Y el verde la recibe. Primero escucha, sin interrumpir.",
+   "Después pregunta: ¿qué cambiarías tú?",
+   "Ojo, sigue este perfil.",
+   "Y cierra con un caso real: mis informes eran largos, y ahora son de una página.",
+   "Y para que tu ce ve no reciba críticas, revísalo con Ai Tálent.",
+   "Misma crítica, distinto final.",
+   "Si ya lo sabías, comenta pastel. Si no, comenta crítica.",
+   "Búscanos como Ai Tálent."
+  ],
+  "speeds": {
+   "5": 1.15,
+   "10": 1.15,
+   "8": 1.2,
+   "9": 1.2
+  }
+ }
+}
