@@ -57,3 +57,4 @@ Canvas 1080x1920 renderizado con Playwright a ffmpeg. Lo aprobó KD el 2 dic: ca
 - `worlds_d.js`: `cfg.trans = 'swipe'` (+ `transCol`, `transCol2`) → transición de barrido con franjas en cada corte en vez del destello blanco.
 - `music2.py`: `swing` (132 bpm, contrabajo caminante, escobillas, piano stride, vientos con sordina).
 - `render.mjs`: `hanazi.js` solo se carga con `HZ=1` (antes cambiaba los subtítulos de todos los videos). No activar LOOK, HZ, STK ni PIX (rechazados por KD).
+- **APROBADO POR KD (5 dic, noche): "Quedó bueno".** La prueba v9c (`¿Cómo manejas las críticas?`, programa de cocina con pasteles) es la referencia de historia loca + look pro para los videos siguientes. No se publicó; el tema "¿Cómo manejas las críticas?" sigue disponible (si se usa, se puede publicar este mismo MP4: 2026-12-05 prueba, en el historial de la conversación, o re-renderizar `v9c` con el motor v16).
