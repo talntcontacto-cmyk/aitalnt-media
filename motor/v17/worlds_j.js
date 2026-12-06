@@ -163,7 +163,7 @@ WORLDS.v10c = makeCamWorld({
 // =====================================================================
 const N = { wall1: '#C8553D', wall2: '#6E2A1E', sand: '#E9C99A', ink: '#1b1b1f', gold: '#F4B942', tq: '#2EC4B6', tqd: '#178F86', paper: '#FFF4DC', red: '#D1462F', ind: '#2B2D6E' };
 const FL2 = 1720;
-const H11 = 2.69, PH = 1.66, E1 = 2.86, P1 = 4.4, E2 = 6.14, LIQ = 6.95, P2b = 8.26, E3 = 9.6, CON = 10.6, TB11 = 12.066, P3 = 13.8, E4 = 15.26, LEY = 16.4, P4 = 18.5, E5 = 19.5, AIT2 = 21.6, LISTO = 22.44, CMT11 = 24.42, END11 = 27.81;
+const H11 = 2.69, PH = 1.66, E1 = 2.86, P1 = 4.4, E2 = 6.14, LIQ = 6.95, P2b = 8.26, E3 = 9.6, CON = 10.6, TB11 = 12.066, P3 = 13.8, E4 = 15.34, LEY = 16.3, P4 = 18.34, E5 = 19.32, AIT2 = 21.46, LISTO = 22.26, CMT11 = 24.26, END11 = 27.645;
 function room(t) {
   // pared con zócalo, ventana con luna, cono de luz cálida de lámpara de pie, piso de madera
   X.fillStyle = 'rgba(0,0,0,.18)'; X.fillRect(-500, FL2 - 160, 2100, 160); X.fillStyle = 'rgba(255,220,170,.25)'; X.fillRect(-500, FL2 - 166, 2100, 8);
@@ -222,7 +222,7 @@ function phone(x, y, s, glow) { X.save(); X.translate(x, y); X.scale(s, s); X.li
 function envelope(x, y, s, rot) { X.save(); X.translate(x, y); X.rotate(rot); X.scale(s, s); X.lineWidth = 6; X.strokeStyle = N.ink; X.fillStyle = '#fff'; rr(-60, -40, 120, 80, 8); X.fill(); X.stroke(); X.beginPath(); X.moveTo(-60, -40); X.lineTo(0, 8); X.lineTo(60, -40); X.stroke(); X.restore(); }
 function plane(x, y, s, rot) { X.save(); X.translate(x, y); X.rotate(rot); X.scale(s, s); X.lineWidth = 5; X.strokeStyle = N.ink; X.fillStyle = '#fff'; X.beginPath(); X.moveTo(70, 0); X.lineTo(-60, -40); X.lineTo(-30, 0); X.lineTo(-60, 40); X.closePath(); X.fill(); X.stroke(); X.fillStyle = '#C9D3E6'; rr(-40, -6, 50, 6, 3); X.fill(); X.restore(); }
 // el pergamino de la oferta (objeto que crece) + contador REVISADO n/4
-const SCR = [[E1 + 1.05, 'POR ESCRITO'], [LIQ, 'SUELDO LÍQUIDO'], [CON, 'PLAZO FIJO O INDEFINIDO'], [LEY, 'AVISO DE RENUNCIA: 30 DÍAS']];
+const SCR = [[E1 + 1.05, 'POR ESCRITO'], [LIQ, 'SUELDO LÍQUIDO'], [CON, 'PLAZO FIJO O INDEFINIDO'], [LEY, 'FECHA DE INICIO ACORDADA']];
 function scroll(t, cx, top, k, opts = {}) {
   if (k <= 0) return; const w = 760;
   const nOk = SCR.filter(([a]) => t > a).length;
@@ -230,7 +230,7 @@ function scroll(t, cx, top, k, opts = {}) {
   rows.push(t > SCR[0][0] ? ['POR ESCRITO', 1, SCR[0][0]] : ['DE PALABRA', 0, -9]);
   if (t > P1 - .05) rows.push(t > LIQ ? ['SUELDO LÍQUIDO', 1, LIQ] : ['SUELDO: ¿BRUTO O LÍQUIDO?', 0, P1]);
   if (t > P2b - .05) rows.push(t > CON ? ['PLAZO FIJO O INDEFINIDO', 1, CON] : ['CONTRATO: ¿ ? ? ?', 0, P2b]);
-  if (t > LEY - .05) rows.push(['AVISO DE RENUNCIA: 30 DÍAS', 1, LEY]);
+  if (t > LEY - .05) rows.push(['FECHA DE INICIO ACORDADA', 1, LEY]);
   const lh = 88, h = (130 + rows.length * lh) * k;
   X.save(); X.translate(cx, top + Math.sin(t * 2.2) * 8); X.rotate(-.02 + Math.sin(t * 1.7) * .012); X.scale(1.12, 1.12);
   X.fillStyle = 'rgba(0,0,0,.25)'; X.fillRect(-w / 2 + 14, 30, w, h);
@@ -254,7 +254,7 @@ function scroll(t, cx, top, k, opts = {}) {
 function ftextL(s, x, y, px, maxW, fill) { const w = tw(s, px); const p = w > maxW ? px * maxW / w : px; otext(s, x, y, p, fill, '#000', 0, 'Anton', 'left'); }
 function asterisk(x, y, s, t, k) { if (k <= 0) return; X.save(); X.translate(x, y); X.rotate(t * 3); X.scale(s * eoBack(k), s * eoBack(k)); X.lineWidth = 7; X.strokeStyle = N.ink; X.fillStyle = N.gold; for (let i = 0; i < 6; i++) { X.save(); X.rotate(i * Math.PI / 3); rr(-20, -90, 40, 90, 18); X.fill(); X.stroke(); X.restore(); } X.beginPath(); X.arc(0, 0, 40, 0, 7); X.fill(); X.stroke(); X.rotate(-t * 3); for (const sd of [-1, 1]) { X.fillStyle = '#fff'; X.beginPath(); X.arc(sd * 14, -4, 11, 0, 7); X.fill(); X.stroke(); X.fillStyle = N.ink; X.beginPath(); X.arc(sd * 14 + 3, -2, 5, 0, 7); X.fill(); } X.lineWidth = 5; X.beginPath(); X.moveTo(-12, 18); X.lineTo(-4, 12); X.lineTo(4, 18); X.lineTo(12, 12); X.stroke(); X.restore(); }
 function calendar(x, y, s, t, flip) { X.save(); X.translate(x, y); X.scale(s, s); X.lineWidth = 8; X.strokeStyle = N.ink; X.fillStyle = '#fff'; rr(-170, -200, 340, 380, 24); X.fill(); X.stroke(); X.fillStyle = N.red; rr(-170, -200, 340, 100, 24); X.fill(); X.fillRect(-170, -140, 340, 40); X.strokeRect(-170, -200, 340, 140); for (const sd of [-1, 1]) { X.fillStyle = '#888'; rr(sd * 90 - 12, -230, 24, 60, 10); X.fill(); X.stroke(); }
-  const d = Math.floor(flip); otext(d > 0 ? `+${d} DÍAS` : 'LUNES', 0, -146, 64, '#fff'); otext(d > 0 ? String(d) : '1', 0, 40, 190, d >= 30 ? '#2ECC71' : N.ink);
+  const d = Math.floor(flip); otext(d >= 30 ? 'ACORDADA' : (d > 0 ? 'NEGOCIANDO' : 'LUNES'), 0, -146, 58, '#fff'); otext(d >= 30 ? '✓' : (d > 0 ? '?' : '1'), 0, 40, 190, d >= 30 ? '#2ECC71' : N.ink);
   if (flip > 0 && flip < 30) { const q = flip % 1; X.save(); X.translate(0, -100); X.rotate(-q * 2.2); X.fillStyle = '#fff'; X.globalAlpha = 1 - q; X.fillRect(-170, 0, 340, 280); X.strokeRect(-170, 0, 340, 280); X.restore(); }
   X.restore(); }
 function wallFrame(x, y, k, s = 1) { if (k <= 0) return; const e = eoBack(k); X.save(); X.translate(x, y); X.rotate(.04 + Math.sin(k * 12) * .08 * (1 - k)); X.scale(s * e, s * e); X.lineWidth = 7; X.strokeStyle = N.ink; X.fillStyle = '#7A4A2A'; rr(-190, -95, 380, 190, 14); X.fill(); X.stroke(); X.fillStyle = '#fff'; rr(-168, -74, 336, 148, 8); X.fill(); const lw = 290, lh = lw * LOGO.naturalHeight / LOGO.naturalWidth; X.drawImage(LOGO, -lw / 2, -lh / 2, lw, lh); X.restore(); }
