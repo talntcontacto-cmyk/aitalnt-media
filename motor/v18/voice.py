@@ -5,9 +5,9 @@ S=json.load(open("script.json"))
 for vid in sys.argv[1:]:
     v=S[vid]; os.makedirs(f"out/{vid}",exist_ok=True); segs=[]; tm=[]; t=0.0
     for i,l in enumerate(v["lines"]):
-        a,sr=K.create(l,voice=v["voice"],speed=v.get("speeds",{}).get(str(i),v["speed"]),lang="es")
+        a,sr=K.create(l,voice=v.get("voices",{}).get(str(i),v["voice"]),speed=v.get("speeds",{}).get(str(i),v["speed"]),lang="es")
         nz=np.where(np.abs(a)>0.01*np.abs(a).max())[0]; a=a[max(0,nz[0]-int(.02*sr)):nz[-1]+int(.05*sr)]
-        lead=0.05 if i==0 else 0.16; tail=0.6 if i==len(v["lines"])-1 else 0
+        lead=0.05 if i==0 else 0.16+v.get("gaps",{}).get(str(i),0); tail=0.6 if i==len(v["lines"])-1 else 0
         seg=np.concatenate([np.zeros(int(lead*sr)),a,np.zeros(int(tail*sr))])
         tm.append({"start":round(t,3),"aStart":round(t+lead,3),"aDur":round(len(a)/sr,3)}); t+=len(seg)/sr; segs.append(seg)
     x=np.concatenate(segs); x=x/np.abs(x).max()*0.9

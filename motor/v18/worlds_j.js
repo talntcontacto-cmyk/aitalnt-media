@@ -342,4 +342,178 @@ WORLDS.v11c = makeCamWorld({
     [LISTO, 540, 1000, .95, 0, [N.ind, '#121338', 'none', '#fff'], 0, (w, k, c) => ({ ...c, z: lerp(1.15, .95, ease(clamp(k / .8))) })],
     [CMT11, 540, 960, 1, 0, null, 0]]
 });
+
+// =====================================================================
+// v14 (7 dic, prueba "contenido menos seco"): el mismo genio, pero con DIÁLOGO (genio = Alex, pingüino = Dora), 3 consejos, pausa antes del chiste y pregunta abierta.
+// =====================================================================
+const M14 = { H: 2.74, L1: 2.897, L2: 5.178, ENV: 6.3, OK1: 7.2, L3: 7.744, L4: 9.458, PAUSE: 11.96, L5: 12.568, TB: 14.424, L7: 16.074, L8: 19.239, OK23: 19.6, L9: 21.175, Q: 22.857, END: 25.465 };
+const TALKG = [[2.897, 5.02], [7.744, 9.3], [12.568, 14.42], [19.239, 20.82]], TALKP = [[.05, 2.74], [5.178, 7.58], [9.458, 11.96], [16.074, 19.08], [21.175, 22.7]];
+const inR = (t, R) => R.some(([a, b]) => t > a && t < b);
+function scroll14(t, cx, top, k) {
+  if (k <= 0) return; const w = 760; const ok = [t > M14.OK1, t > M14.OK23, t > M14.OK23]; const nOk = ok.filter(Boolean).length;
+  const rows = [ok[0] ? ['POR ESCRITO', 1, M14.OK1] : ['DE PALABRA', 0, -9]];
+  if (t > M14.L3 + .5) rows.push(ok[1] ? ['SUELDO LÍQUIDO', 1, M14.OK23] : (t > M14.L4 + .8 ? ['SUELDO: ¿BRUTO O LÍQUIDO?', 0, M14.L4 + .8] : ['SUELDO: ¡UN MONTÓN!', 0, M14.L3 + .5]));
+  if (t > M14.L7 + 1.2) rows.push(ok[2] ? ['PLAZO FIJO O INDEFINIDO', 1, M14.OK23 + .15] : ['CONTRATO: ¿ ? ? ?', 0, M14.L7 + 1.2]);
+  const lh = 88, h = (130 + rows.length * lh) * k;
+  X.save(); X.translate(cx, top + Math.sin(t * 2.2) * 8); X.rotate(-.02 + Math.sin(t * 1.7) * .012); X.scale(1.12, 1.12);
+  X.fillStyle = 'rgba(0,0,0,.25)'; X.fillRect(-w / 2 + 14, 30, w, h);
+  const g = X.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#FFF7E6'); g.addColorStop(1, '#F6E2B8'); X.fillStyle = g; X.fillRect(-w / 2, 16, w, h); X.lineWidth = 6; X.strokeStyle = N.ink; X.strokeRect(-w / 2, 16, w, h);
+  for (const yy of [0, h + 24]) { X.fillStyle = N.gold; rr(-w / 2 - 34, yy - 4, w + 68, 40, 20); X.fill(); X.stroke(); }
+  X.save(); X.beginPath(); X.rect(-w / 2, 16, w, h); X.clip();
+  otext('LA OFERTA', -w / 2 + 34, 82, 54, N.ink, '#000', 0, 'Anton', 'left');
+  const pk = 1 + .2 * Math.max(0, 1 - Math.min(Math.abs(t - M14.OK1), Math.abs(t - M14.OK23)) * 4);
+  X.save(); X.translate(w / 2 - 125, 82); X.scale(pk, pk); rr(-108, -28, 216, 56, 28); X.fillStyle = nOk === 3 ? '#2ECC71' : N.ind; X.fill(); X.lineWidth = 5; X.stroke(); otext(`REVISADO ${nOk}/3`, 0, 2, 34, '#fff'); X.restore();
+  rows.forEach(([s, okr, born], i) => { const y = 172 + i * lh; const fresh = clamp(1 - (t - born) / 1.4); const ap = born < 0 ? 1 : eoBack(prog(t, born, .3)); X.save(); X.translate(-w / 2 + 40, y); X.scale(ap, ap);
+    if (fresh > 0 && born > 0) { X.fillStyle = okr ? `rgba(46,204,113,${.35 * fresh})` : `rgba(209,70,47,${.25 * fresh})`; rr(-16, -34, w - 50, 68, 14); X.fill(); }
+    X.fillStyle = okr ? '#2ECC71' : N.red; X.beginPath(); X.arc(10, 0, 22, 0, 7); X.fill(); X.lineWidth = 5; X.strokeStyle = N.ink; X.stroke();
+    if (okr) { X.strokeStyle = '#fff'; X.lineWidth = 7; X.beginPath(); X.moveTo(-1, 1); X.lineTo(7, 10); X.lineTo(22, -9); X.stroke(); } else otext('!', 10, 2, 32, '#fff');
+    ftextL(s, 50, 2, 50, w - 110, okr ? N.ink : N.red); X.restore(); });
+  X.restore(); X.restore();
+}
+function sparkle(x, y, r, a) { X.save(); X.translate(x, y); X.rotate(a); X.fillStyle = N.gold; X.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .35 : r; X.lineTo(Math.cos(i * Math.PI / 4) * q, Math.sin(i * Math.PI / 4) * q); } X.closePath(); X.fill(); X.lineWidth = 4; X.strokeStyle = N.ink; X.stroke(); X.restore(); }
+WORLDS.v14 = function (t, S) {
+  vignette(.45); E.background(t, N.wall1, N.wall2, 'none', '#fff'); room(t);
+  const T = M14;
+  if (t < T.H) {
+    const pop = .15; const up = eoBack(prog(t, pop, .45)); const rat = t < pop ? Math.sin(t * 90) * .12 : 0;
+    lamp(230, 1800, 1.15, rat);
+    if (t > pop) genie(140, lerp(1700, 1360, up), 1.05, 430, 1700, t, { expr: 'grin', arms: 'phone', look: 1, tilt: -.08 });
+    if (t > pop && t < pop + .6) burst(420, 1660, prog(t, pop, .6), N.tq, 14, 340);
+    const jk = prog(t, pop, .5); const jy = -Math.sin(jk * Math.PI) * 100; const sq = t > pop + .5 && t < pop + .75 ? .2 : 0;
+    cshadow(840, 1840, 130);
+    animal('penguin', 840, 1840 + jy, 1.5, 'pink', { t, look: -1, joy: t > .7 && t < 1.5, surprise: t > 1.5, open: inR(t, TALKP), squash: sq, armUp: jk > 0 && jk < 1 ? 1 : .3, bothArms: true });
+    phone(840 - 150, 1840 + jy - 300, 1.2, true);
+    X.save(); X.fillStyle = 'rgba(0,0,0,.3)'; X.fillRect(104, 420, 880, 700); const g = X.createLinearGradient(0, 400, 0, 1110); g.addColorStop(0, '#FFF7E6'); g.addColorStop(1, '#F3DDB0'); X.fillStyle = g; X.fillRect(90, 405, 900, 700); X.lineWidth = 8; X.strokeStyle = N.ink; X.strokeRect(90, 405, 900, 700); for (const yy of [385, 1090]) { X.fillStyle = N.gold; rr(50, yy, 980, 44, 22); X.fill(); X.stroke(); } X.restore();
+    ftext('TE OFRECEN LA PEGA', 540, 530, 100, 820, N.ink); ftext('¿ACEPTAS?', 540, 760, 230, 860, N.red, '#111', 18); ftext('REVISA ESTO ANTES', 540, 990, 96, 820, N.ind);
+    return;
+  }
+  sideTable(300, 1560);
+  const suck = prog(t, T.L9 + .1, .7);
+  const gTalk = inR(t, TALKG);
+  const pause = t > T.PAUSE && t < T.L5; // pausa: el genio se congela y solo mueve los ojos
+  const gArms = t < T.L2 ? 'up' : (t > T.L3 && t < T.L4) ? 'up' : (t > T.L5 && t < T.L5 + 1.9) ? 'shrug' : (t > T.L7 && t < T.L8) ? 'cross' : (t > T.L8 && t < T.L9) ? 'offer' : 'cross';
+  const gExpr = pause ? 'shock' : (t > T.L5 && t < T.L5 + 1.9) ? 'sly' : (t > T.L7 + .3 && t < T.L8) ? 'whistle' : t > T.L9 ? 'shock' : 'grin';
+  const glook = pause ? (Math.floor(t * 5) % 2 ? 1 : -1) : (gExpr === 'whistle' ? -.6 : 1);
+  genie(190, 860 + (pause ? 0 : Math.sin(t * 2) * 14), .9, 380, 1475, t, { expr: gExpr, arms: gArms, look: glook, talk: gTalk && gExpr === 'grin', suck, tilt: gExpr === 'whistle' ? .08 * Math.sin(t * 4) : 0 });
+  if (t > T.L5 + .2 && t < T.L5 + 2.0) for (let i = 0; i < 5; i++) { const q = prog(t, T.L5 + .2 + i * .12, .8); if (q > 0 && q < 1) sparkle(190 + Math.cos(i * 1.3) * (120 + q * 160), 800 - q * 200 + Math.sin(i) * 60, 26 * (1 - q * .5), q * 4); }
+  if (t > T.L1 + 1.2 && t < T.L2) for (let i = 0; i < 4; i++) { const q = prog(t, T.L1 + 1.2 + i * .15, 1.1); if (q > 0 && q < 1) { X.save(); X.globalAlpha = (1 - q) * .9; X.fillStyle = '#D9FFFB'; X.beginPath(); X.arc(330 + q * 260 + i * 30, 780 - q * 120 - i * 20, 30 + q * 40, 0, 7); X.fill(); X.restore(); } }
+  if (t < T.L9 + .9) lamp(300, 1560, .9, t > T.L9 ? Math.sin(t * 40) * .06 : 0, 0);
+  const unroll = prog(t, T.H + .5, .4);
+  if (t < T.H + .5) { const k = ease(prog(t, T.H, .5)); X.save(); X.translate(lerp(540, 620, k), lerp(760, 300, k)); X.rotate(k * .4); X.fillStyle = N.paper; X.lineWidth = 7; X.strokeStyle = N.ink; rr(-lerp(450, 50, k), -lerp(350, 40, k), lerp(900, 100, k), lerp(700, 80, k), 20); X.fill(); X.stroke(); X.restore(); }
+  scroll14(t, 620, 240, unroll);
+  const PXp = 840; let jy = 0, sq = 0; for (const a of [T.OK1, T.OK23, T.L9]) { const l = lift(t, a + .05); sq += l.sq * .8; jy += l.dy * .6; }
+  const doubt = t > T.L4 && t < T.L5 + 1.9;
+  cshadow(PXp, FL2, 110);
+  animal('penguin', PXp, FL2 + jy, 1.0, 'pink', { t, look: -1, open: inR(t, TALKP), surprise: t > T.L3 + .3 && t < T.L4, headTilt: doubt ? Math.sin(t * 3) * .12 : 0, sweat: t > T.L5 && t < T.L5 + 1.9, armUp: (t > T.L2 && t < T.L2 + 1.4) ? .6 : (t > T.L9 ? 1 : .35), bothArms: t > T.L9, joy: t > T.L9 + .2, proud: t > T.OK23 && t < T.L9 });
+  const typing = t > T.L2 && t < T.L2 + 1.4;
+  if (!(t > T.L4 && t < T.L5 + 1.9) && t < T.L9) phone(PXp - 120, FL2 + jy - 230 + (typing ? Math.sin(t * 30) * 4 : 0), .9, typing);
+  if (t > T.ENV && t < T.OK1) { const k = prog(t, T.ENV, T.OK1 - T.ENV); envelope(lerp(PXp - 120, 420, ease(k)), lerp(FL2 - 260, 560, k) - Math.sin(k * Math.PI) * 200, 1, k * 6); }
+  if (t > T.L4 && t < T.L5 + 1.9) { const k = eoBack(prog(t, T.L4, .3)); X.save(); X.translate(PXp - 150, FL2 - 320 - 30 * k); X.rotate(-.5); X.scale(k, k); X.lineWidth = 8; X.strokeStyle = N.ink; X.fillStyle = 'rgba(200,240,255,.6)'; X.beginPath(); X.arc(0, 0, 70, 0, 7); X.fill(); X.stroke(); X.fillStyle = '#7A4A2A'; rr(-14, 70, 28, 110, 12); X.fill(); X.stroke(); X.restore(); }
+  if (t > T.L3 + .5 && t < T.OK23 + .2) { const k = prog(t, T.L3 + .5, .3); const shrink = 1 - prog(t, T.OK23 - .3, .5); asterisk(lerp(700, 620, k) + Math.sin(t * 6) * 40, lerp(560, 1260, ease(k)) - Math.abs(Math.sin(t * 5)) * 60, 1.7 * shrink, t, k); }
+  if (t > T.OK23 && t < T.OK23 + .6) burst(620, 600, prog(t, T.OK23, .6), '#2ECC71', 14, 380);
+  if (t > 11.4) { const yy = lerp(-200, 1240, ease(prog(t, 11.4, .35))); wallFrame(860, yy, prog(t, 11.4, .6), .78); }
+  if (t > T.L9 + .8 && t < T.Q) { const k = prog(t, T.L9 + .8, .4); lamp(lerp(300, PXp - 60, ease(k)), lerp(1560, FL2 - 150, ease(k)), .75, Math.sin(t * 5) * .05, prog(t, T.L9 + 1.1, .25)); }
+  if (t > T.L9 && t < T.Q) { const kb = prog(t, T.L9 + .05, .35); if (kb > 0) { X.save(); X.translate(540, 1000); X.rotate(-.03); X.scale(eoBack(kb), eoBack(kb)); rr(-400, -110, 800, 220, 36); X.fillStyle = N.ind; X.fill(); X.lineWidth = 8; X.strokeStyle = N.gold; X.stroke(); otext('¡LISTO!', 0, -40, 80, '#fff'); otext('AHORA DECIDO YO', 0, 50, 84, N.gold); X.restore(); } }
+  subtitles(t, S.words, 1040, [[0, T.H], [T.L9 - .02, 99]]);
+  // pregunta abierta (experimento: en vez de "comenta X / Y")
+  if (t > T.Q) { const k = prog(t, T.Q, .4); window.UIQ && window.UIQ.push(() => { X.save(); X.fillStyle = `rgba(0,0,0,${.45 * clamp(k * 2)})`; X.fillRect(0, 0, 1080, 1920); X.translate(540, 820); X.scale(eoBack(k), eoBack(k)); rr(-470, -260, 940, 520, 46); X.fillStyle = '#fff'; X.fill(); X.lineWidth = 10; X.strokeStyle = N.ink; X.stroke(); otext('¿Y TÚ?', 0, -170, 90, N.red); ftext('¿PREGUNTARÍAS EL SUELDO', 0, -50, 76, 860, N.ink); ftext('EN LA PRIMERA LLAMADA?', 0, 40, 76, 860, N.ink); rr(-330, 120, 660, 100, 50); X.fillStyle = N.gold; X.fill(); X.lineWidth = 6; X.stroke(); otext('TE LEO EN LOS COMENTARIOS', 0, 172, 46, N.ink); X.restore(); }); }
+  endPanel(t, T.END, N.ind, N.gold);
+};
+WORLDS.v14.sfx = [[0, 'tick'], [.15, 'boom'], [.6, 'boing'], [M14.H, 'whoosh'], [M14.L1 + 1.2, 'sad'], [M14.ENV, 'whoosh'], [M14.OK1, 'ding'], [M14.L3 + .5, 'boing'], [M14.L4, 'pop'], [M14.L5 + .2, 'levelup'], [11.4, 'whoosh'], [11.75, 'clank'], [M14.L7 + 1.2, 'pop'], [M14.L8, 'pop'], [M14.OK23, 'ding'], [M14.L9, 'stamp'], [M14.L9 + .1, 'sputter'], [M14.L9 + 1.2, 'pop'], [M14.Q, 'whoosh'], [M14.END, 'ding']];
+WORLDS.v14c = makeCamWorld({
+  base: 'v14', TB: M14.TB, DB: 1.49, freeze: false, kind: 'penguin', col: 'pink', accent: N.gold, endReal: M14.END, cardY: 520, trans: 'swipe2', transCol: N.ind, transCol2: N.gold,
+  defBg: [N.wall1, N.wall2, 'none', '#ffffff'], punch: [M14.L3 + .5, M14.L5, M14.OK23], bgPunch: [0, .15],
+  SH: [
+    [0, 540, 960, 1, 0, null, 0, (w, k, c) => w > M14.H ? { ...c, z: 1 + .05 * ease(clamp((w - M14.H) / 2)) } : c],
+    [M14.L2 - .1, 640, 1020, 1.06, -.02, ['#C86A3D', '#5E2A14', 'none', '#fff'], .04],
+    [M14.L3, 540, 960, 1.06, .03, ['#8E2B3A', '#2E0B12', 'none', '#fff'], .05],
+    [M14.L4, 660, 1040, 1.08, -.02, ['#3D4A7A', '#141A33', 'none', '#fff'], .04],
+    [M14.L5, 380, 1080, 1.25, 0, ['#5B2A6E', '#1E0B26', 'none', '#fff'], .08],
+    [M14.L7, 560, 980, 1.0, .02, ['#2B5E73', '#0E2630', 'none', '#fff'], .04],
+    [M14.L8, 600, 960, 1.04, -.02, ['#B5472F', '#5A2016', 'none', '#fff'], .04],
+    [M14.L9, 540, 1000, .95, 0, [N.ind, '#121338', 'none', '#fff'], 0, (w, k, c) => ({ ...c, z: lerp(1.15, .95, ease(clamp(k / .8))) })],
+    [M14.Q, 540, 960, 1, 0, null, 0]]
+});
+WORLDS.v14c.sfx = WORLDS.v14c.sfx.filter(([t]) => t < 27.5);
+
+// =====================================================================
+// v15 (7 dic): "¿Qué harías en tus primeros 30 días?" — osos gris vs NARANJO. Premisa: el gris llega con una BOLA DE DEMOLICIÓN ("cambiaría todo") y al final se demuele solo; el naranjo arma su mes en 3 partes en un calendario de pared.
+// =====================================================================
+const Q15 = { H: 3.63, G: 3.79, SM1: 5.0, SM2: 6.2, NAR: 7.5, ESC: 9.9, TB: 12.432, TAR: 14.6, FB: 17.6, REM: 20.12, Q: 21.94, END: 23.89 };
+const C15 = { w1: '#BFE6FA', w2: '#4C9BD0', yel: '#FFC300', red: '#E4572E', ink: '#1b1b1f', navy: '#13294B', cream: '#FFF6E5' };
+const FL3 = 1720, PIV = [300, -150], LEN = 1500;
+function ballAng(t) { // ángulo del péndulo
+  const T = Q15; if (t < .7) return -.5 + 1.0 * ease(t / .7); if (t < T.G) return .5 * Math.cos((t - .7) * 3) * Math.exp(-(t - .7) * .8);
+  if (t < T.SM1) return lerp(.1, -.55, ease(prog(t, T.G, T.SM1 - T.G - .35))) ; if (t < T.SM2) return lerp(-.55, .32, ease(prog(t, T.SM1 - .35, .5))) * (t < T.SM1 + .4 ? 1 : 1) - (t > T.SM1 + .15 ? .32 * ease(prog(t, T.SM1 + .15, .9)) : 0);
+  if (t < T.SM2 + 1) return .32 * Math.sin((t - T.SM2) * 5) * Math.exp(-(t - T.SM2));
+  if (t < T.REM - .6) return -.6 + .05 * Math.sin(t * 2); // descansa fuera de cuadro, a la izquierda
+  if (t < T.REM) return lerp(-.6, .5, ease(prog(t, T.REM - .6, .55)));
+  return lerp(.5, -.15, ease(prog(t, T.REM, .9)));
+}
+function wball(a, t, label) { const x = PIV[0] + Math.sin(a) * LEN, y = PIV[1] + Math.cos(a) * LEN; X.save(); X.strokeStyle = '#333'; X.lineWidth = 10; X.setLineDash([22, 10]); X.beginPath(); X.moveTo(PIV[0], PIV[1]); X.lineTo(x, y - 80); X.stroke(); X.setLineDash([]); X.fillStyle = '#3A3D45'; X.strokeStyle = C15.ink; X.lineWidth = 8; X.beginPath(); X.arc(x, y, 95, 0, 7); X.fill(); X.stroke(); X.fillStyle = 'rgba(255,255,255,.2)'; X.beginPath(); X.arc(x - 30, y - 30, 30, 0, 7); X.fill(); if (label) { X.save(); X.translate(x, y); pill(0, 0, label, 34, C15.yel, C15.ink, 1, 0); X.restore(); } X.restore(); return [x, y]; }
+function plant(x, y, r) { X.save(); X.translate(x, y); X.rotate(r); X.lineWidth = 6; X.strokeStyle = C15.ink; X.fillStyle = '#C8553D'; X.beginPath(); X.moveTo(-50, -80); X.lineTo(50, -80); X.lineTo(36, 0); X.lineTo(-36, 0); X.closePath(); X.fill(); X.stroke(); X.fillStyle = '#2ECC71'; for (const [dx, dy, rr2] of [[-30, -130, 40], [20, -150, 45], [0, -190, 35]]) { X.beginPath(); X.arc(dx, dy, rr2, 0, 7); X.fill(); X.stroke(); } X.restore(); }
+function deskP(x, k, t) { // escritorio que se rompe en pedazos (k 0..1)
+  X.save(); X.lineWidth = 7; X.strokeStyle = C15.ink; const pcs = [[-140, -150, 280, 40], [-120, -110, 30, 110], [90, -110, 30, 110], [-60, -230, 120, 80]];
+  pcs.forEach(([dx, dy, w, h], i) => { const fx = k > 0 ? Math.cos(i * 1.9 + 1) * 420 * k : 0, fy = k > 0 ? -Math.sin(k * Math.PI) * 300 + k * k * 200 : 0; X.save(); X.translate(x + dx + w / 2 + fx, FL3 + dy + h / 2 + fy); X.rotate(k * (i + 1) * 3); X.fillStyle = i === 3 ? '#2B2D38' : '#B07A4F'; rr(-w / 2, -h / 2, w, h, 8); X.fill(); X.stroke(); X.restore(); });
+  X.restore(); }
+function cal15(t, cx, top, k) {
+  if (k <= 0) return; const rows = [[Q15.ESC, 'SEMANA 1', 'ESCUCHAR AL EQUIPO'], [Q15.TAR, 'SEMANAS 2-3', '1 TAREA TERMINADA'], [Q15.FB, 'SEMANA 4', 'PEDIR FEEDBACK']];
+  const w = 860, h = 150 + 3 * 118; const e = eoBack(k); X.save(); X.translate(cx, top); X.scale(e, e); X.rotate(-.01);
+  X.fillStyle = 'rgba(0,0,0,.25)'; rr(-w / 2 + 12, 14, w, h, 26); X.fill(); X.fillStyle = '#fff'; rr(-w / 2, 0, w, h, 26); X.fill(); X.lineWidth = 8; X.strokeStyle = C15.ink; X.stroke();
+  X.fillStyle = C15.red; rr(-w / 2, 0, w, 100, 26); X.fill(); X.fillRect(-w / 2, 60, w, 40); X.strokeRect(-w / 2, 0, w, 100); otext('MI PRIMER MES', 0, 52, 62, '#fff');
+  for (const sd of [-1, 1]) { X.fillStyle = '#888'; rr(sd * 300 - 12, -30, 24, 60, 10); X.fill(); X.lineWidth = 6; X.stroke(); }
+  rows.forEach(([a, wk, txt], i) => { const y = 160 + i * 118; X.strokeStyle = '#D8DEE8'; X.lineWidth = 3; X.beginPath(); X.moveTo(-w / 2 + 20, y + 55); X.lineTo(w / 2 - 20, y + 55); X.stroke(); otext(wk, -w / 2 + 40, y, 40, '#8A93A1', '#000', 0, 'Anton', 'left'); const q = prog(t, a, .35); if (q > 0) { const fresh = clamp(1 - (t - a) / 1.4); if (fresh > 0) { X.fillStyle = `rgba(255,195,0,${.4 * fresh})`; rr(-w / 2 + 250, y - 40, w - 280, 80, 14); X.fill(); } X.save(); X.translate(-w / 2 + 270, y); X.scale(eoBack(q), eoBack(q)); ftext(txt, 270, 2, 56, 520, C15.navy); X.restore(); X.save(); X.translate(w / 2 - 50, y); X.scale(eoBack(q), eoBack(q)); X.fillStyle = '#2ECC71'; X.beginPath(); X.arc(0, 0, 26, 0, 7); X.fill(); X.lineWidth = 5; X.strokeStyle = C15.ink; X.stroke(); X.strokeStyle = '#fff'; X.lineWidth = 7; X.beginPath(); X.moveTo(-11, 1); X.lineTo(-3, 10); X.lineTo(12, -9); X.stroke(); X.restore(); } });
+  X.restore(); }
+function office(t) { X.save(); for (const [x, a] of [[250, .16], [830, .16]]) cone(x, -100, FL3, 340, a, t, '255,250,230'); X.restore(); X.fillStyle = 'rgba(255,255,255,.35)'; X.fillRect(-500, FL3 - 170, 2100, 10); const g = X.createLinearGradient(0, FL3, 0, FL3 + 300); g.addColorStop(0, '#D9B98C'); g.addColorStop(1, '#7A5A3A'); X.fillStyle = g; X.fillRect(-500, FL3, 2100, 700); }
+WORLDS.v15 = function (t, S) {
+  const T = Q15; vignette(.35); E.background(t, C15.w1, C15.w2, 'none', '#fff'); office(t);
+  const GX = 260, OX = 820; const a = ballAng(t);
+  if (t < T.H) {
+    const pk = prog(t, .32, .9); const px = 560 + pk * 520, py = 1830 - Math.sin(pk * Math.PI) * 420; 
+    const duck = t > .2 && t < .9 ? Math.sin(prog(t, .2, .7) * Math.PI) : 0;
+    cshadow(GX, 1840, 130); cshadow(OX, 1840, 130);
+    animal('bear', GX, 1840, 1.45, 'gray', { t, look: 1, proud: t > 1.2, open: t > .4 && t < 1.1, armUp: t > 1.2 ? 1 : .3 });
+    animal('bear', OX, 1840, 1.45, 'orange', { t, look: -1, squash: duck * .35, surprise: t > .3, armUp: duck > .2 ? 1 : .2, bothArms: true });
+    plant(px, py, pk * 6);
+    wball(-.45 + .9 * ease(clamp(t / .7)) - (t > .7 ? .15 * Math.sin((t - .7) * 4) * Math.exp(-(t - .7)) : 0), t);
+    // título en una hoja de calendario
+    X.save(); X.translate(540, 760); X.rotate(-.02); X.fillStyle = 'rgba(0,0,0,.25)'; rr(-452, -332, 920, 680, 34); X.fill(); X.fillStyle = '#fff'; rr(-460, -340, 920, 680, 34); X.fill(); X.lineWidth = 9; X.strokeStyle = C15.ink; X.stroke(); X.fillStyle = C15.red; rr(-460, -340, 920, 150, 34); X.fill(); X.fillRect(-460, -240, 920, 50); X.strokeRect(-460, -340, 920, 150);
+    ftext('¿QUÉ HARÍAS EN TUS', 0, -262, 84, 840, '#fff'); ftext('PRIMEROS', 0, -95, 120, 820, C15.navy); ftext('30 DÍAS?', 0, 120, 236, 860, C15.red, C15.ink, 14); X.restore();
+    return;
+  }
+  cal15(t, 540, 230, prog(t, T.NAR - .2, .4));
+  if (t > 11.0 && t < T.REM - .7) { X.save(); X.translate(560, 1330); X.rotate(-.04); logoSign(0, 0, .42, prog(t, 11.0, .4)); X.restore(); }
+  // EL GRIS
+  const hit = t > T.REM + .25; const hk = prog(t, T.REM + .25, 1.0);
+  if (t < T.REM + 1.3) { const gx = hit ? GX - 700 * ease(hk) : GX, gy = hit ? FL3 - Math.sin(hk * Math.PI) * 400 : FL3; cshadow(GX, FL3, 100 * (1 - hk));
+    const cmd = (t > T.G && t < T.SM1) || (t > T.SM1 + .3 && t < T.SM2);
+    animal('bear', gx, gy, 1.0, 'gray', { t, look: hit ? -1 : 1, proud: t < T.NAR && !cmd, open: (t > T.G && t < 6.8) || hit, angry: cmd, surprise: t > T.REM - .6 && !hit, sweat: t > T.REM - .6, tilt: hit ? -hk * 6 : 0, armUp: cmd ? 1 : .3, tears: hit });
+    if (!hit) { X.save(); X.translate(gx + 70, FL3 - 230); X.rotate(-.3); X.fillStyle = '#333'; rr(-24, -40, 48, 80, 10); X.fill(); X.fillStyle = C15.red; X.beginPath(); X.arc(0, -16, 12, 0, 7); X.fill(); X.restore(); } }
+  // escritorio y planta que la bola rompe
+  if (t < T.NAR + 1) deskP(560, prog(t, T.SM1, 1.0), t);
+  if (t > T.SM1 && t < T.SM1 + .6) burst(560, FL3 - 150, prog(t, T.SM1, .6), C15.yel, 12, 300);
+  if (t < T.SM2 + 1.2) { const k = prog(t, T.SM2, 1.0); plant(560 + 600 * k, FL3 - Math.sin(k * Math.PI) * 500 + k * 200, k * 8); }
+  // EL NARANJO
+  if (t > T.NAR - .4) { const k = prog(t, T.NAR - .4, .55); const x = lerp(1300, OX, ease(k)); const jy = k < 1 ? -Math.sin(k * Math.PI) * 200 : 0; let sq = 0, dy = 0; for (const a2 of [T.ESC, T.TAR, T.FB]) { const l = lift(t, a2); sq += l.sq; dy += l.dy; }
+    cshadow(x, FL3, 100); animal('bear', x, FL3 + jy + dy * .4, 1.0, 'orange', { t, look: t > T.REM - .6 && t < T.Q ? -1 : -.3, squash: sq, armUp: [T.ESC, T.TAR, T.FB].some(a2 => t > a2 && t < a2 + .8) ? 1.1 : .3, proud: t > T.FB + .8, surprise: t > T.REM + .2 && t < T.Q, joy: t > T.FB + .2 && t < T.REM - .6, headTilt: t > T.ESC && t < T.ESC + 1.6 ? Math.sin(t * 5) * .12 : 0 }); }
+  const bp = (t < T.NAR + .2 || t > T.REM - .8) ? wball(a, t, t > T.G && t < T.SM2 + .8 ? 'CAMBIAR TODO' : null) : null;
+  if (t > T.REM + .25 && t < T.REM + .85) burst(GX, FL3 - 250, prog(t, T.REM + .25, .6), C15.yel, 12, 300);
+  subtitles(t, S.words, 1040, [[0, T.H], [T.Q - .02, 99]]);
+  if (t > T.Q) { const k = prog(t, T.Q, .4); window.UIQ && window.UIQ.push(() => { X.save(); X.fillStyle = `rgba(0,0,0,${.45 * clamp(k * 2)})`; X.fillRect(0, 0, 1080, 1920); X.translate(540, 820); X.scale(eoBack(k), eoBack(k)); rr(-470, -230, 940, 460, 46); X.fillStyle = '#fff'; X.fill(); X.lineWidth = 10; X.strokeStyle = C15.ink; X.stroke(); otext('¿Y TÚ?', 0, -140, 90, C15.red); ftext('¿QUÉ HARÍAS EL PRIMER MES?', 0, -20, 76, 860, C15.ink); rr(-330, 70, 660, 100, 50); X.fillStyle = C15.yel; X.fill(); X.lineWidth = 6; X.stroke(); otext('TE LEO EN LOS COMENTARIOS', 0, 122, 46, C15.ink); X.restore(); }); }
+  endPanel(t, T.END, C15.navy, C15.yel);
+};
+WORLDS.v15.sfx = [[0, 'whoosh'], [.32, 'stamp'], [.36, 'boing'], [Q15.SM1 - .4, 'whoosh'], [Q15.SM1, 'boom'], [Q15.SM2, 'pop'], [Q15.NAR - .4, 'whoosh'], [Q15.ESC, 'ding'], [Q15.TAR, 'ding'], [Q15.FB, 'levelup'], [11.0, 'pop'], [Q15.REM - .6, 'whoosh'], [Q15.REM + .25, 'boom'], [Q15.REM + .35, 'boing'], [Q15.Q, 'whoosh'], [Q15.END, 'ding']];
+WORLDS.v15c = makeCamWorld({
+  base: 'v15', TB: Q15.TB, DB: 1.49, freeze: false, kind: 'bear', col: 'orange', accent: C15.yel, endReal: Q15.END, cardY: 520, trans: 'swipe2', transCol: C15.navy, transCol2: C15.yel,
+  defBg: [C15.w1, C15.w2, 'none', '#ffffff'], punch: [Q15.SM1, Q15.REM + .25], bgPunch: [0, .32],
+  SH: [
+    [0, 540, 960, 1, 0, null, 0],
+    [Q15.H, 420, 1150, 1.12, .02, ['#F7D9A8', '#D9895A', 'none', '#fff'], .05],
+    [Q15.NAR - .4, 600, 960, 1.0, -.015, [C15.w1, C15.w2, 'none', '#fff'], .04],
+    [Q15.TAR, 600, 900, 1.06, .02, ['#CDEBD5', '#4FA36A', 'none', '#fff'], .04],
+    [Q15.FB, 560, 960, 1.02, -.02, ['#E6D9F7', '#8B6BC7', 'none', '#fff'], .04],
+    [Q15.REM - .6, 420, 1120, 1.1, 0, ['#F7C9B8', '#C8553D', 'none', '#fff'], .05],
+    [Q15.Q, 540, 960, 1, 0, null, 0]]
+});
+WORLDS.v15c.sfx = WORLDS.v15c.sfx.filter(([t]) => t < 25.8);
 })();

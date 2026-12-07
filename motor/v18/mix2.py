@@ -94,6 +94,8 @@ for vid in sys.argv[1:]:
     elif vid=='v11c': mus=music2.tango(total)
     elif vid=='v12c': mus=music2.bossa(total)
     elif vid=='v13c': mus=music2.synthwave(total)
+    elif vid=='v15c': mus=music2.funk(total)
+    elif vid=='v14c': mus=music2.tango(total)
     else: mus=music(total,st['bpm'],st['key'],st['prog'],int(vid[1])%3);mus=np.pad(mus,(0,N-len(mus)))[:N]
     envv=lp_fast(np.abs(voice),.0015);envv=envv/(envv.max()+1e-9);duck=lp_fast(np.where(envv>.04,1.,0.),.0006)
     mg=.26*(1-duck)+.11*duck;fo=np.minimum(1,(N-np.arange(N))/(.6*SR))
