@@ -1,7 +1,7 @@
 # REGLAS NUEVAS DE KD (7 dic 2026) — leer antes de producir
 Origen: primer comentario real (YouTube, video del genio, 6 dic): "El sonido muy bruto, la voz muy bajo, el contenido muy seco". Medido: los videos hasta v17 quedaban en -19 a -21 LUFS (plataformas ~-14) y los efectos sonaban más fuerte que la voz. KD aprobó corregirlo como regla fija:
 1. AUDIO (ya está en `mix2.py` de v18, no hay que hacer nada extra): voz comprimida y siempre por encima de todo; efectos ~10 dB más bajos que en v17 (`SFXG = .3`), nunca más fuertes que la voz salvo el golpe del cuadro 0; música 15 % más baja bajo la voz; normalización final a -14 LUFS con picos bajo -1,5 dBTP (`loudnorm`). En el control, medir cada MP4 con `ffmpeg -i video.mp4 -af ebur128=peak=true -f null -` y confirmar entre -16 y -13 LUFS.
-2. GUION MENOS SECO: máximo 3 consejos por video (en la cadena, 3 ciclos "Pero → Entonces", no 4), y una pausa con un remate gracioso o una reacción dicha por un personaje (no solo la narradora) para que no suene a lista.
+2. GUION MENOS SECO: máximo 3 consejos por video (en la cadena, 3 ciclos "Pero → Entonces", no 4), voz a ~1,15-1,2 y medio segundo de pausa antes del remate gracioso, todo en la voz de la narradora. NO uses diálogos entre personajes con voces distintas: KD vio la prueba del genio con diálogos (7 dic, motor/v18 `v14c`) y dijo "queda mal". Los personajes actúan; habla solo la narradora.
 3. Pocos golpes fuertes: los efectos grandes (boom, stamp) solo en 2-3 momentos clave; en el resto, efectos suaves (pop, whoosh).
 
 # Motor de videos AITalnt v9 (2 dic 2026)
